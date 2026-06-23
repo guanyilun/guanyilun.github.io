@@ -27,8 +27,4 @@ export const navItems = [
 		title: 'Blog',
 		route: '/blog'
 	},
-	{
-		title: 'CV',
-		route: '/CV.pdf'
-	}
 ]
