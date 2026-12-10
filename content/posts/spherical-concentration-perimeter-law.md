@@ -102,8 +102,6 @@ categories:
   }
 </style>
 
-**Yilun Guan**
-
 <p><a href={pdf}>Open the preprint (PDF)</a> · <a href="https://github.com/guanyilun/SphereLib">Lean 4 formalization</a></p>
 
 <PdfReader src={pdf} />
