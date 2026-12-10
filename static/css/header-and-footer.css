@@ -140,6 +140,38 @@ footer a:hover {
 	}
 }
 
+/* Reading pages share the same background and reading-column edges. */
+.layout.reading > :is(header, footer) {
+	background: transparent;
+	color: var(--home-muted);
+	border-color: var(--home-rule);
+	padding-inline: max(var(--reading-gutter), calc((100% - var(--reading-width)) / 2));
+	gap: 1rem;
+	font-family: var(--home-sans);
+}
+
+.layout.reading .site-title {
+	color: #282522;
+	font-size: 1.55rem;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.layout.reading :is(header .main-nav a, footer a) {
+	color: var(--home-muted);
+	font-size: 0.85rem;
+}
+
+.layout.reading :is(header .main-nav a:hover, header .main-nav a.active, footer a:hover) {
+	color: #282522;
+	border-color: #9a8062;
+	transform: none;
+}
+
+.layout.reading header .main-nav ul {
+	gap: 1rem;
+}
+
 /* Skip link unchanged */
 .skip-to-content-link {
 	position: absolute;

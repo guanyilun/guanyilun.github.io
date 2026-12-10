@@ -1,10 +1,12 @@
 <!-- This file renders each individual blog post for reading. Be sure to update the svelte:head below -->
 <script>
+	import PostTags from '$lib/components/PostTags.svelte';
+
 	let { data } = $props();
 
-	const { title, excerpt, date, updated, coverImage, coverWidth, coverHeight, categories } =
-		data.meta;
-	const { PostContent } = data;
+	let { title, excerpt, date, updated, coverImage, coverWidth, coverHeight, categories } =
+		$derived(data.meta);
+	let PostContent = $derived(data.PostContent);
 </script>
 
 <svelte:head>
@@ -23,40 +25,31 @@
 </svelte:head>
 
 <article class="post">
-	<!-- You might want to add an alt frontmatter attribute. If not, leaving alt blank here works, too. -->
-	<img
-		class="cover-image"
-		src={coverImage}
-		alt=""
-		style="aspect-ratio: {coverWidth} / {coverHeight};"
-		width={coverWidth}
-		height={coverHeight}
-	/>
-
-	<h1>{title}</h1>
-
-	<div class="meta">
-		<b>Published:</b>
-		{date}
-		<br />
-		<b>Updated:</b>
-		{updated}
+	<div class="post-heading">
+		<h1>{title}</h1>
+		{#if date || updated}
+			<p class="meta">
+				{#if date}<time datetime={date}>{date}</time>{/if}
+				{#if updated && updated !== date}
+					{#if date}<span aria-hidden="true"> · </span>{/if}
+					Updated <time datetime={updated}>{updated}</time>
+				{/if}
+			</p>
+		{/if}
+		{#if categories?.length}
+			<div class="post-tags"><PostTags {categories} /></div>
+		{/if}
 	</div>
 
-	<PostContent />
-
-	{#if categories}
-		<aside class="post-footer">
-			<h2>Posted in:</h2>
-			<ul class="post-footer__categories">
-				{#each categories as category}
-					<li>
-						<a href="/blog/category/{category}/">
-							{category}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</aside>
+	{#if coverImage}
+		<img class="cover-image" src={coverImage} alt="" width={coverWidth} height={coverHeight} />
 	{/if}
+
+	<PostContent />
 </article>
+
+<style>
+	.post-tags {
+		margin-top: 0.7rem;
+	}
+</style>

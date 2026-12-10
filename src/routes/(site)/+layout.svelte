@@ -60,7 +60,11 @@
 	The below markup is used on every page in the site. The <slot> is where the page's
 	actual contents will show up.
 -->
-<div class="layout" class:open={$isMenuOpen}>
+<div
+	class="layout"
+	class:reading={data.path === '/' || data.path === '/blog' || data.path.startsWith('/blog/')}
+	class:open={$isMenuOpen}
+>
 	<Header />
 	{#key data.path}
 		<main id="main" tabindex="-1" in:fade|global={transitionIn} out:fade|global={transitionOut}>
