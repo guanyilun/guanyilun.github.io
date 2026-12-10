@@ -125,6 +125,15 @@
 		background: var(--reading-paper);
 	}
 
+	@media (min-width: 54rem) {
+		.reader {
+			--reader-width: min(72rem, calc(100dvw - 2 * var(--reading-gutter)));
+			width: var(--reader-width);
+			max-width: none;
+			margin-inline: calc((100% - var(--reader-width)) / 2);
+		}
+	}
+
 	canvas {
 		display: block;
 		width: 100%;
