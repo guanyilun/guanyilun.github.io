@@ -102,6 +102,10 @@ categories:
   }
 </style>
 
+Over the past month I’ve been building a multi-agent system for scientific research. To test it, I picked an open problem that was simple to state. If you put a mask on a sphere, how many modes are only partly concentrated inside the mask? A law relating this count to the length of the mask boundary was already known in Euclidean space. I wanted to see whether it also held for different kinds of masks on the sphere.
+
+I also wanted to learn how to formalize proofs in Lean 4 so the agents could submit their arguments to a proof checker. Working out the mathematics and formalizing the main counting theorems took more work than I expected. The result is the rather long preprint below.
+
 <p><a href={pdf}>Open the preprint (PDF)</a> · <a href="https://github.com/guanyilun/SphereLib">Lean 4 formalization</a></p>
 
 <PdfReader src={pdf} />
